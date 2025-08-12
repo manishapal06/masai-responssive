@@ -1,0 +1,162 @@
+
+
+/* --- base reset / variables --- */
+:root{
+  --bg:#f7f7f8;
+  --card:#fff;
+  --muted:#6b6b6b;
+  --accent:#1f6feb;
+  --card-border: rgba(0,0,0,0.06);
+  --radius:12px;
+  --container-width:1100px;
+  --max-mobile:720px;
+  font-family: Inter, system-ui, Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* overall page */
+body{
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* center content and set max width */
+.container{
+  max-width:var(--container-width);
+  margin:24px auto;
+  padding:0 18px;
+}
+
+/* Header / hero */
+.site-header{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:18px 24px;
+  border-bottom:1px solid var(--card-border);
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+}
+.brand{
+  font-weight:700;
+  font-size:20px;
+  color:var(--accent);
+  width:80px;
+}
+.hero h1{
+  font-size:28px;
+  margin-bottom:6px;
+}
+.hero .desc{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Testimonials section */
+.testimonials-section{
+  margin-top:28px;
+  display:grid;
+  grid-template-columns: 1fr; /* mobile-first */
+  gap:20px;
+  align-items:start;
+}
+
+/* title & sub */
+.section-title{
+  font-size:22px;
+  margin-bottom:6px;
+}
+.section-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+/* grid for cards: will change for larger screens */
+.cards-grid{
+  display:grid;
+  grid-template-columns: 1fr; /* mobile: stacked */
+  gap:18px;
+}
+
+/* card style */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:0 6px 14px rgba(15,15,15,0.04);
+  border:1px solid var(--card-border);
+}
+.card-title{
+  font-size:16px;
+  margin-bottom:8px;
+}
+.card-text{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.4;
+  margin-bottom:14px;
+}
+.card-footer{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.avatar{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:linear-gradient(135deg, #f3f4f6, #eaeaea);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#333;
+}
+.author-name{
+  font-weight:600;
+}
+.author-role{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Mobile preview column (right side in screenshot) */
+.mobile-preview{
+  display:none; /* hidden on mobile default */
+}
+
+/* small mobile card style inside mobile preview */
+.mobile-card{
+  background:linear-gradient(180deg, #fff, #fafafa);
+  border-radius:10px;
+  padding:12px;
+  border:1px solid var(--card-border);
+  margin-bottom:12px;
+}
+
+/* -------- Responsive rules for wider screens -------- */
+@media (min-width: 720px) {
+  /* At tablets and above we want two columns: cards area + mobile preview area */
+  .testimonials-section{
+    grid-template-columns: 2fr 1fr; /* left: cards, right: mobile preview */
+  }
+
+  /* cards become a 2-column grid on medium screens */
+  .cards-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mobile-preview{
+    display:block;
+    padding-left:18px;
+  }
+}
+
+@media (min-width: 980px) {
+  /* large screens: 3 columns for testimonial cards */
+  .cards-grid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
